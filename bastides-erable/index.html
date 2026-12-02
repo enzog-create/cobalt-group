@@ -79,7 +79,10 @@ a{color:#9C4632}a:hover{color:#6E2E20}
 .fin{display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:48px;border-radius:10px;border:1px solid #D8C9B2;background:#FBF7F0;padding:0 14px;font:16px Inter,sans-serif;color:#2A1D16;transition:border-color .3s,box-shadow .3s}.fin:focus{outline:none;border-color:#9C4632;box-shadow:0 0 0 3px rgba(156,70,50,.12)}
 .flab{font:600 10px Montserrat,sans-serif;letter-spacing:.18em;color:#7a6658}
 .pqv{scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.pqv>div{scroll-snap-align:center}
-@media (max-width:760px){.m04ch{display:none!important}}
+@media (max-width:1100px){.m04ch{display:none!important}}
+@media (min-width:761px) and (max-width:1320px){.statn{font-size:clamp(28px,3.1vw,44px)!important}}
+@media (max-width:420px){.statn{font-size:46px!important}}
+@media (max-width:760px){.m04grad{background:linear-gradient(0deg,rgba(21,16,12,.2) 0%,rgba(21,16,12,.55) 35%,rgba(21,16,12,.78) 55%,rgba(21,16,12,.35) 80%,rgba(21,16,12,.15) 100%)!important}}
 </style>
 
 </head>
@@ -197,10 +200,10 @@ function TPL(v){ with(v){ return html`
       </div>
     </div>
     <div style="max-width:1240px;margin:70px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px">
-      <div data-rv="" style="border-top:2px solid #9C4632;padding-top:16px"><div style="font:800 54px/1 Montserrat,sans-serif;color:#9C4632;letter-spacing:-.03em">9</div><div style="font:600 10px Montserrat,sans-serif;letter-spacing:.22em;color:#7a6658;margin-top:8px">BASTIDES R+1</div></div>
-      <div data-rv="" style="border-top:2px solid #9C4632;padding-top:16px"><div style="font:800 54px/1 Montserrat,sans-serif;color:#9C4632;letter-spacing:-.03em">8 T4 + 1 T5</div><div style="font:600 10px Montserrat,sans-serif;letter-spacing:.22em;color:#7a6658;margin-top:8px">DE 82,70 À 93,55 M² HABITABLES</div></div>
-      <div data-rv="" style="border-top:2px solid #9C4632;padding-top:16px"><div style="font:800 54px/1 Montserrat,sans-serif;color:#9C4632;letter-spacing:-.03em">150 m²</div><div style="font:600 10px Montserrat,sans-serif;letter-spacing:.22em;color:#7a6658;margin-top:8px">DE JARDIN AU MAXIMUM</div></div>
-      <div data-rv="" style="border-top:2px solid #9C4632;padding-top:16px"><div style="font:800 54px/1 Montserrat,sans-serif;color:#9C4632;letter-spacing:-.03em">395 500 €</div><div style="font:600 10px Montserrat,sans-serif;letter-spacing:.22em;color:#7a6658;margin-top:8px">PRIX DE LANCEMENT, À PARTIR DE</div></div>
+      <div data-rv="" style="border-top:2px solid #9C4632;padding-top:16px"><div class="statn" style="font:800 54px/1 Montserrat,sans-serif;color:#9C4632;letter-spacing:-.03em;white-space:nowrap">9</div><div style="font:600 10px Montserrat,sans-serif;letter-spacing:.22em;color:#7a6658;margin-top:8px">BASTIDES R+1</div></div>
+      <div data-rv="" style="border-top:2px solid #9C4632;padding-top:16px"><div class="statn" style="font:800 54px/1 Montserrat,sans-serif;color:#9C4632;letter-spacing:-.03em;white-space:nowrap">8 T4 + 1 T5</div><div style="font:600 10px Montserrat,sans-serif;letter-spacing:.22em;color:#7a6658;margin-top:8px">DE 82,70 À 93,55 M² HABITABLES</div></div>
+      <div data-rv="" style="border-top:2px solid #9C4632;padding-top:16px"><div class="statn" style="font:800 54px/1 Montserrat,sans-serif;color:#9C4632;letter-spacing:-.03em;white-space:nowrap">150 m²</div><div style="font:600 10px Montserrat,sans-serif;letter-spacing:.22em;color:#7a6658;margin-top:8px">DE JARDIN AU MAXIMUM</div></div>
+      <div data-rv="" style="border-top:2px solid #9C4632;padding-top:16px"><div class="statn" style="font:800 54px/1 Montserrat,sans-serif;color:#9C4632;letter-spacing:-.03em;white-space:nowrap">395 500 €</div><div style="font:600 10px Montserrat,sans-serif;letter-spacing:.22em;color:#7a6658;margin-top:8px">PRIX DE LANCEMENT, À PARTIR DE</div></div>
     </div>
     <div class="frise t" style="position:absolute;left:0;right:0;bottom:22px"></div>
   </section>
@@ -245,7 +248,7 @@ function TPL(v){ with(v){ return html`
   <section id="visite-m04" style="position:relative;height:100vh;min-height:560px;overflow:hidden;background:#15100c;color:#F3EBDD">
     <video ref=${m04Ref} muted="" playsinline="" autoplay="" loop="" preload="none" aria-label="Visite filmée de la bastide M04, en boucle" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
     <div ref=${m04VeilRef} aria-hidden="true" style="position:absolute;inset:0;background:#15100c;opacity:1;transition:opacity .45s ease;pointer-events:none"></div>
-    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,16,12,.78) 0%,rgba(21,16,12,.38) 34%,rgba(21,16,12,0) 58%),linear-gradient(0deg,rgba(21,16,12,.55) 0%,rgba(21,16,12,0) 30%);pointer-events:none"></div>
+    <div class="m04grad" aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,16,12,.78) 0%,rgba(21,16,12,.38) 34%,rgba(21,16,12,0) 58%),linear-gradient(0deg,rgba(21,16,12,.55) 0%,rgba(21,16,12,0) 30%);pointer-events:none"></div>
     <div style="position:absolute;left:clamp(20px,6vw,96px);top:clamp(90px,14vh,140px);font:600 10px Montserrat,sans-serif;letter-spacing:.32em;opacity:.92">VISITE FILMÉE · BASTIDE M04 · 4K</div>
     <div style="position:absolute;left:clamp(20px,6vw,96px);top:50%;transform:translateY(-50%);max-width:min(560px,84vw)">
       <div ref=${m04CapRef} style="transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)">
