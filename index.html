@@ -1786,6 +1786,41 @@
   }
 </style>
 <style>
+
+  /* ───────── RÉSIDENCE OSTRÉA (derniers lots) ───────── */
+  .os-launch { position: relative; background: #F3EBDD; color: #2A1D16; padding: 120px 60px; overflow: hidden; }
+  .os-wrap { position: relative; max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.2fr; gap: 70px; align-items: center; }
+  .os-media { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 10px 160px 10px 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(156,70,50,.25), 0 40px 80px rgba(42,29,22,.28); }
+  .os-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
+  .os-media:hover img { transform: scale(1.05); }
+  .os-badge { position: absolute; left: 20px; top: 20px; padding: 10px 18px; border-radius: 40px; background: #9C4632; color: #F3EBDD; font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; }
+  .os-note { position: absolute; right: 16px; bottom: 12px; font-size: 10px; color: rgba(255,255,255,.85); text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+  .os-kicker { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #9C4632; font-weight: 600; }
+  .os-dot { width: 9px; height: 9px; border-radius: 50%; background: #C0552F; box-shadow: 0 0 0 0 rgba(192,85,47,.6); animation: osDot 2s infinite; }
+  @keyframes osDot { 70% { box-shadow: 0 0 0 12px rgba(192,85,47,0); } 100% { box-shadow: 0 0 0 0 rgba(192,85,47,0); } }
+  .os-title { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(52px, 6vw, 92px); line-height: .95; margin: 20px 0 22px; color: #2A1D16; }
+  .os-title em { font-style: italic; color: #9C4632; }
+  .os-text { font-size: 16px; font-weight: 300; line-height: 1.85; color: #4b3b31; max-width: 540px; }
+  .os-lots { margin: 32px 0 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 560px; }
+  .os-lot { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border-radius: 8px 8px 40px 8px; background: #fff; border: 1px solid rgba(156,70,50,.22); text-decoration: none; color: #2A1D16; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s; }
+  .os-lot:hover { transform: translateY(-4px); border-color: #9C4632; box-shadow: 0 18px 40px rgba(156,70,50,.18); }
+  .os-lot-t { font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1; }
+  .os-lot-m { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #8a7262; }
+  .os-lot-p { margin-top: 6px; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: #9C4632; }
+  .os-btn { display: inline-flex; align-items: center; gap: 18px; padding: 24px 42px; border-radius: 80px; background: #9C4632; color: #F3EBDD; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; box-shadow: 0 20px 50px rgba(156,70,50,.35); transition: transform .35s cubic-bezier(.2,.7,.2,1), background .35s; }
+  .os-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s; }
+  .os-btn:hover { transform: translateY(-3px); background: #7E3324; }
+  .os-btn:hover svg { transform: translateX(6px); }
+  .os-sub { margin-top: 18px; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: #8a7262; }
+  .project-card.has-link { cursor: pointer; }
+  @media (max-width: 980px) {
+    .os-launch { padding: 90px 20px; }
+    .os-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .os-media { order: -1; border-radius: 8px 90px 8px 8px; }
+    .os-btn { width: 100%; justify-content: center; padding: 22px 20px; font-size: 13px; letter-spacing: 2px; box-sizing: border-box; }
+  }
+  @media (max-width: 420px) { .os-lots { grid-template-columns: 1fr; } }
+
   /* ───────── LES BASTIDES DE L'ÉRABLE (mini-site) ───────── */
   .be-launch { position: relative; background: #9C4632; color: #F3EBDD; padding: 120px 60px; overflow: hidden; }
   .be-launch::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 15% 20%, rgba(255,235,210,.10), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(60,18,8,.35), transparent 60%); pointer-events: none; }
@@ -2074,6 +2109,28 @@
   <div class="be-frise be-frise-bot" aria-hidden="true"></div>
 </section>
 
+<!-- RÉSIDENCE OSTRÉA — derniers lots -->
+<section class="os-launch" id="ostrea" aria-label="Résidence Ostréa, les deux derniers appartements">
+  <div class="os-wrap">
+    <div class="os-body fade-up">
+      <div class="os-kicker"><span class="os-dot"></span>Plus que 2 appartements · Istres</div>
+      <h2 class="os-title">Résidence<br><em>Ostréa</em></h2>
+      <p class="os-text">Une résidence neuve de 17 appartements au 17 chemin de Tivoli, à proximité du centre-ville d'Istres. Il reste un studio avec balcon et un T2 avec terrasse, tous deux au 3<sup>e</sup> étage.</p>
+      <div class="os-lots">
+        <a class="os-lot" href="ostrea.html#lots"><span class="os-lot-t">Studio</span><span class="os-lot-m">22,59 m² · balcon</span><span class="os-lot-p">119 000 €</span></a>
+        <a class="os-lot" href="ostrea.html#lots"><span class="os-lot-t">T2</span><span class="os-lot-m">49,80 m² · terrasse</span><span class="os-lot-p">220 000 €</span></a>
+      </div>
+      <a class="os-btn" href="ostrea.html"><span>Voir les deux derniers lots</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="os-sub">Livraison prévue février 2027 · Classe énergie A · Parking souterrain</div>
+    </div>
+    <a class="os-media fade-up" href="ostrea.html" aria-label="Découvrir la Résidence Ostréa">
+      <img src="projet-istres.jpg" alt="Résidence Ostréa à Istres, façade de la résidence" loading="lazy">
+      <span class="os-badge">Derniers lots</span>
+      <span class="os-note">Illustration non contractuelle</span>
+    </a>
+  </div>
+</section>
+
 <section class="projects" id="projets">
   <div class="co-frise top light" aria-hidden="true"></div>
   <div class="co-frise bot light" aria-hidden="true"></div>
@@ -2136,24 +2193,26 @@
       </div>
     </div>
 
-    <div class="project-card fade-up" data-category="residentiel">
+    <div class="project-card fade-up has-link" data-category="residentiel" data-href="ostrea.html" tabindex="0" role="link" aria-label="Voir les deux derniers lots de la Résidence Ostréa">
       <div class="project-img">
         <div class="proj-pattern"></div>
         <img class="proj-photo" loading="lazy"
              src="projet-istres.jpg"
              alt="Résidence Ostréa — Istres"
              onerror="this.style.display='none'">
-        <span class="project-status status-building">Livraison prév. déc. 2026</span>
+        <span class="project-status status-building">2 derniers lots</span>
+        <span class="proj-plaq-badge" aria-hidden="true">Voir les lots ↗</span>
       </div>
       <div class="project-body">
         <div class="project-location">Istres · France</div>
         <h3 class="project-name">Résidence Ostréa</h3>
-        <div class="project-state">Livraison prévisionnelle décembre 2026</div>
+        <div class="project-state">Livraison prévue février 2027</div>
         <div class="project-meta">
-          <div class="project-meta-item">Unités<b>17 apts T1-T4</b></div>
-          <div class="project-meta-item">Restantes<b>2</b></div>
+          <div class="project-meta-item">Studio<b>22,59 m² · 119 000 €</b></div>
+          <div class="project-meta-item">T2<b>49,80 m² · 220 000 €</b></div>
         </div>
-        <p class="project-desc">Une résidence contemporaine de 4 étages avec parking souterrain, répondant à une forte demande urbaine.</p>
+        <p class="project-desc">Résidence neuve de 17 appartements à Istres. Il reste un studio avec balcon et un T2 avec terrasse au 3<sup>e</sup> étage.</p>
+        <a class="proj-ap-link" href="ostrea.html" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">Voir les deux derniers lots <span aria-hidden="true">→</span></a>
       </div>
     </div>
 
@@ -3245,6 +3304,13 @@
       card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPlaquette(card); } });
     });
   })();
+
+  // Cartes projet menant à une page dédiée
+  document.querySelectorAll('.project-card[data-href]').forEach(card => {
+    const go = () => { location.href = card.dataset.href; };
+    card.addEventListener('click', go);
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
 
   // JEANBRUN SIMULATOR — statut du bailleur privé (LF 2026, art. 47)
   const JB_RATES = { neuf: { inter: 3.5, social: 4.5, tsocial: 5.5 }, ancien: { inter: 3.0, social: 3.5, tsocial: 4.0 } };
