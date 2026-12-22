@@ -70,6 +70,7 @@ a{color:#9C4632}a:hover{color:#6E2E20}
 @media(max-width:760px){.jgrad{background:linear-gradient(0deg,rgba(30,16,10,.88) 0%,rgba(30,16,10,.7) 45%,rgba(30,16,10,0) 78%)!important}}
 .pvm{display:none}@media(max-width:760px) and (orientation:portrait){.pvm{display:block}.aerbox .pv{display:none!important}}
 .mob{display:none}@media(hover:none){.dskh{display:none}.mob{display:inline}}
+.extg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 20px;margin-top:28px}.extb{grid-column:span 2;border:0;padding:0;background:none;cursor:zoom-in;text-align:left}.extb.w{grid-column:span 3}@media(max-width:760px){.extb,.extb.w{grid-column:1/-1}}
 .frise{height:22px;background-repeat:repeat-x;background-size:32px 22px;opacity:.55;pointer-events:none}
 .frise.t{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2722%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%239C4632%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M0%2020a16%2016%200%200%201%2032%200%27/%3E%3Cpath%20d%3D%27M16%2020V7%27%20stroke-width%3D%271%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M0%2020.5H32%27%20stroke-width%3D%271.6%27/%3E%3C/g%3E%3C/svg%3E")}
 .frise.c{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2722%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23E9D3B4%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M0%2020a16%2016%200%200%201%2032%200%27/%3E%3Cpath%20d%3D%27M16%2020V7%27%20stroke-width%3D%271%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M0%2020.5H32%27%20stroke-width%3D%271.6%27/%3E%3C/g%3E%3C/svg%3E");opacity:.7}
@@ -204,6 +205,18 @@ function TPL(v){ with(v){ return html`
       <div data-rv="" style="border-top:2px solid #9C4632;padding-top:16px"><div class="statn" style="font:800 54px/1 Montserrat,sans-serif;color:#9C4632;letter-spacing:-.03em;white-space:nowrap">8 T4 + 1 T5</div><div style="font:600 10px Montserrat,sans-serif;letter-spacing:.22em;color:#7a6658;margin-top:8px">DE 82,70 À 93,55 M² HABITABLES</div></div>
       <div data-rv="" style="border-top:2px solid #9C4632;padding-top:16px"><div class="statn" style="font:800 54px/1 Montserrat,sans-serif;color:#9C4632;letter-spacing:-.03em;white-space:nowrap">150 m²</div><div style="font:600 10px Montserrat,sans-serif;letter-spacing:.22em;color:#7a6658;margin-top:8px">DE JARDIN AU MAXIMUM</div></div>
       <div data-rv="" style="border-top:2px solid #9C4632;padding-top:16px"><div class="statn" style="font:800 54px/1 Montserrat,sans-serif;color:#9C4632;letter-spacing:-.03em;white-space:nowrap">395 500 €</div><div style="font:600 10px Montserrat,sans-serif;letter-spacing:.22em;color:#7a6658;margin-top:8px">PRIX DE LANCEMENT, À PARTIR DE</div></div>
+    </div>
+    <div style="max-width:1240px;margin:80px auto 0">
+      <div data-rv="" style="font:800 clamp(24px,2.6vw,38px)/1.05 Montserrat,sans-serif;color:#2A1D16;letter-spacing:-.01em"><span class="sl">LA RÉSIDENCE,</span> <span class="sr" style="color:#9C4632">VUE D’EN HAUT</span></div>
+      <div class="extg">
+        ${(exterieurs||[]).map((g)=>html`
+          <button onClick=${g.open} class=${g.cls} aria-label=${'Agrandir : '+g.label}>
+            <span data-zoom="" style="display:block;border-radius:6px"><img src=${g.src} alt=${g.label} loading="lazy" style="width:100%;aspect-ratio:16 / 9;object-fit:cover;display:block" /></span>
+            <span style="display:block;margin-top:10px;font:500 16px Oswald,sans-serif;text-transform:uppercase;color:#2A1D16">${g.label}</span>
+          </button>
+        `)}
+      </div>
+      <div style="font:400 11px Inter,sans-serif;color:#7a6658;margin-top:14px">Illustrations d’ambiance non contractuelles.</div>
     </div>
     <div class="frise t" style="position:absolute;left:0;right:0;bottom:22px"></div>
   </section>
@@ -661,13 +674,14 @@ class Component extends DCLogic {
       hasVisit:F.id==='M08'||F.id==='M04',visitLabel:F.id==='M04'?'VOIR LA VISITE FILMÉE':'LANCER LA VISITE',
       mail:'mailto:eg.cobaltgroup@gmail.com?subject='+encodeURIComponent('Les Bastides de l’Érable – rendez-vous, bastide '+F.id)};
     const gallery=[['sejour','Le séjour'],['cuisine','La cuisine'],['chambre1','La chambre parentale'],['chambre2','Une chambre'],['sdb','La salle de bains'],['jardin','Le jardin']].map(([k,label])=>({src:IMG[k],label,open:()=>this.setState({lb:{src:IMG[k],alt:label}})}));
+    const exterieurs=[['vue-sud-jour','La résidence côté jardins, de jour','w'],['vue-sud-crepuscule','La résidence côté jardins, au crépuscule','w'],['vue-aerienne','Vue d’ensemble au crépuscule',''],['vue-m01-m04','Les bastides M01 à M04',''],['facade-balcons','Façade avec balcons','']].map(([k,label,c])=>({src:'assets/'+k+'.jpg',label,cls:'extb '+c,open:()=>this.setState({lb:{src:'assets/'+k+'.jpg',alt:label+' (visuel non contractuel)'}})}));
     const presta=[['RE2020','Isolation renforcée selon étude thermique, ventilation hygroréglable.'],['CHAUFFAGE & CLIMATISATION','Pompe à chaleur air/air dans le séjour, panneaux rayonnants dans les chambres.'],['EAU CHAUDE','Chauffe-eau thermodynamique individuel.'],['MENUISERIES','Baie coulissante aluminium à double vitrage, volets roulants électriques.'],['EXTÉRIEURS','Jardin privatif engazonné et clos, haie végétale, robinet extérieur.'],['SÉCURITÉ','Porte 3 points, visiophone, portail de résidence motorisé.']].map(([t,d])=>({t,d}));
     const st=s.step,navL=LOTS[s.nav]||LOTS[4];
     const toSite=(ref)=>{this.setState({view:'site',fiche:null});this.later(()=>{this.observe();if(ref&&this.site)this.site.scrollTo({top:ref.offsetTop,behavior:'smooth'});},120);};
     const edges=[];for(let k=0;k<12;k++)edges.push('position:absolute;inset:0;border-radius:50%;background:'+(k%2?'#16234d':'#1c2b5a')+';transform:translateZ('+(6-k)+'px);backface-visibility:visible');
     if(!this.rfs){this.rfs={};['v','vwrap','title','white','tr','aer','sky','skyw','cv','code','ui','load','bar'].forEach(k=>{this.rfs[k]=(el)=>{if(el){this.R[k]=el;if(k==='v')this.initStream&&this.later(()=>this.initStream(),0);}};});}
     if(!this.m04Ref){this.m04Ref=(el)=>{if(el&&el!==this.m04v){this.m04v=el;this.initM04(el);}};this.m04VeilRef=(el)=>{if(el)this.m04veil=el;};this.m04Full=()=>{const v=this.m04v;if(!v)return;v.muted=true;v.play().catch(()=>{});const r=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(r)r.call(v);};}
-    return {openM05:()=>this.openFiche('M05'),m04Ref:this.m04Ref,m04VeilRef:this.m04VeilRef,m04Full:this.m04Full,m04CapRef:(el)=>{if(el)this.m04cap=el;},m04ChapRef:(el)=>{if(el)this.m04chap=el;},m04Seek:(i)=>{const v=this.m04v;if(v){if(!v.src)v.src=this.m04src;v.currentTime=M04CH[i].a+0.05;v.play().catch(()=>{});}},openM04:()=>this.openFiche('M04'),hotLots,aLots,pv,apv,f,gallery,presta,lotCards:base,rf:this.rfs,
+    return {openM05:()=>this.openFiche('M05'),m04Ref:this.m04Ref,m04VeilRef:this.m04VeilRef,m04Full:this.m04Full,m04CapRef:(el)=>{if(el)this.m04cap=el;},m04ChapRef:(el)=>{if(el)this.m04chap=el;},m04Seek:(i)=>{const v=this.m04v;if(v){if(!v.src)v.src=this.m04src;v.currentTime=M04CH[i].a+0.05;v.play().catch(()=>{});}},openM04:()=>this.openFiche('M04'),hotLots,aLots,pv,apv,f,gallery,exterieurs,presta,lotCards:base,rf:this.rfs,
       fxMove:(e)=>this.fx(e),fxOver:(e)=>this.fxHover(e),fxOut:()=>{this.tx=-100;this.ty=-100;if(this.lensEl)this.lensEl.classList.remove('on');},
       stackRef:(el)=>{if(el)this.stack=el;},whiteRef:(el)=>{if(el)this.white=el;},edges,
       curRef:(el)=>{if(el)this.curEl=el;},curdRef:(el)=>{if(el)this.curdEl=el;},lensRef:(el)=>{if(el)this.lensEl=el;},
